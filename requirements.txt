@@ -1,0 +1,9 @@
+# ЛР3-1: классификация числа поднятых пальцев (SmallCNN)
+# Полные закреплённые версии — в pyproject.toml / uv.lock.
+# torch/torchvision: CPU-сборка уже достаточна; на машине с GPU можно поставить CUDA-сборку.
+torch>=2.3
+torchvision>=0.18
+kagglehub
+scikit-learn
+matplotlib
+tqdm

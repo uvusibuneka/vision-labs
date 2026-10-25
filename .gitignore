@@ -11,3 +11,6 @@ build/
 .obsidian/
 photos/
 result.json
+data/
+test/*
+!test/README.md

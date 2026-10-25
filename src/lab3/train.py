@@ -73,13 +73,13 @@ def build_manifest(root: Path, cfg: Config) -> dict[str, list]:
 
     train_idx, val_idx = [], []
     for cls in CLASSES:
-        idx = [i for i, y in enumerate(labels) if y == cls]
+        idx = np.array([i for i, y in enumerate(labels) if y == cls])
         order = rng.permutation(len(idx))
         n_val = int(np.floor(cfg.val_fraction * len(idx)))  # floor: портит минимум
         val_idx_idx = idx[order[:n_val]]
         train_idx_idx = idx[order[n_val:]]
-        val_idx += val_idx_idx
-        train_idx += train_idx_idx
+        val_idx += val_idx_idx.tolist()
+        train_idx += train_idx_idx.tolist()
 
     data = {
         "train": [(files[i], labels[i]) for i in train_idx],
