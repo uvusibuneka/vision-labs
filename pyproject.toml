@@ -4,9 +4,15 @@ version = "0.1.0"
 description = "Computer vision labs monorepo (erosion, keypoint tracking)"
 requires-python = ">=3.12"
 dependencies = [
+    "kagglehub>=1.0.3",
+    "matplotlib>=3.11.2",
     "numpy>=1.26",
     "opencv-python-headless>=4.8",
     "pillow>=10.0",
+    "scikit-learn>=1.9.1",
+    "torch>=2.3",
+    "torchvision>=0.18",
+    "tqdm>=4.70.1",
 ]
 
 [project.scripts]
@@ -33,6 +39,15 @@ select = ["E", "F", "I", "UP", "B", "N"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/lab1", "src/lab2"]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
 
 [build-system]
 requires = ["hatchling"]
