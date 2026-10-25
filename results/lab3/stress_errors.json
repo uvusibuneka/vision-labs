@@ -1,0 +1,54 @@
+{
+  "n_scanned": 1800,
+  "n_errors": 681,
+  "examples": [
+    {
+      "file": "85c6d6df-5fbd-4c0b-8c2b-017a106d2e24_4L.png",
+      "true": 4,
+      "pred": 5,
+      "conf": 1.0
+    },
+    {
+      "file": "b16ce07e-7e62-4a03-a297-72f50fc03259_3R.png",
+      "true": 3,
+      "pred": 5,
+      "conf": 1.0
+    },
+    {
+      "file": "91bd9bc3-1535-4157-9be7-a6fe84ff1d4a_2L.png",
+      "true": 2,
+      "pred": 5,
+      "conf": 1.0
+    },
+    {
+      "file": "553a51bd-2ddb-4558-95f9-5c62761811a3_4L.png",
+      "true": 4,
+      "pred": 5,
+      "conf": 1.0
+    },
+    {
+      "file": "c88ada7a-5fda-4859-b237-7c82e2f81f43_2L.png",
+      "true": 2,
+      "pred": 5,
+      "conf": 1.0
+    },
+    {
+      "file": "35508d3a-5cd4-4e27-844c-595d8c99182c_4L.png",
+      "true": 4,
+      "pred": 5,
+      "conf": 1.0
+    },
+    {
+      "file": "e433fcb6-4798-4431-ae40-80ad725fe920_3R.png",
+      "true": 3,
+      "pred": 5,
+      "conf": 1.0
+    },
+    {
+      "file": "8a76b8ac-2b6d-4334-95cb-98dab73ad5cc_4L.png",
+      "true": 4,
+      "pred": 5,
+      "conf": 1.0
+    }
+  ]
+}
