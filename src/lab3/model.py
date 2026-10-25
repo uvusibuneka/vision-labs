@@ -6,6 +6,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import numpy as np
 import torch
 import torch.nn as nn
@@ -65,13 +67,19 @@ inference_transform = transforms.Compose(
 )
 
 
-def predict(path: str | Image.Image, model: nn.Module | None = None):
+def predict(
+    path: str | Image.Image,
+    model: nn.Module | None = None,
+    weights_path: str | None = None,
+):
     """Инференс одного изображения: predict(path) -> (pred_class, probs).
 
     Модель не знает имён файлов — только пиксели.
+    Если model не передан, загружается best.pt из репозитория.
     """
     if model is None:
-        model = load_best_model()
+        default = Path(__file__).resolve().parents[2] / "best.pt"
+        model = load_best_model(weights_path if weights_path else str(default))
     was_training = model.training
     model.eval()
     with torch.no_grad():

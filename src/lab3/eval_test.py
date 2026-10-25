@@ -148,6 +148,13 @@ def main() -> None:
     test_dir = Path(args.test_dir)
     labels_csv = Path(args.labels)
     paths, labels = load_labels(test_dir, labels_csv if labels_csv.is_file() else None)
+    if not paths and labels_csv.is_file():
+        # манифест есть, но ни одного файла не найдено (шаблон не заполнен) — fallback на префиксы
+        print(
+            f"[warn] манифест {labels_csv.name} не содержит ни одного найденного файла —\n"
+            "       использую классы из имён файлов (префикс class_N_...) или подпапки"
+        )
+        paths, labels = load_labels(test_dir, None)
     counts = np.bincount(labels, minlength=6).tolist()
     print(f"[test] изображений: {len(paths)}; распределение по классам: {counts}")
     assert len(paths) >= 50, "test-сет должен содержать >= 50 изображений (требование методички)"

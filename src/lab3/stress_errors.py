@@ -106,9 +106,7 @@ def main() -> None:
 
     RES_DIR.mkdir(parents=True, exist_ok=True)
     (RES_DIR / "stress_errors.json").write_text(
-        json.dumps(
-            {"n_scanned": len(order), "n_errors": n_wrong, "examples": rows}, indent=2
-        ),
+        json.dumps({"n_scanned": len(order), "n_errors": n_wrong, "examples": rows}, indent=2),
         encoding="utf-8",
     )
     print(f"[saved] figures/stress_errors.png ({len(rows)} шт), results/lab3/stress_errors.json")
