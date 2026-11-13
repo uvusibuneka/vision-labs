@@ -1,19 +1,3 @@
-"""Keypoint-based planar object tracker.
-
-The first video frame is used as the object template.  SIFT (or ORB)
-descriptors of the template are matched against every next frame, the
-matches are filtered with Lowe's ratio test and a homography is estimated
-with RANSAC.  The four corners of the template are projected with that
-homography, which gives an oriented box around the object.
-
-To stay robust when the object becomes much smaller than in the first
-frame (the camera moves away), the tracker keeps a small database of
-"keyframes": descriptor sets harvested from successfully tracked frames.
-Every keyframe stores its points in *template* coordinates, therefore all
-keyframes can be matched in one pass and give a direct template -> frame
-homography.
-"""
-
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -24,8 +8,6 @@ import numpy as np
 
 @dataclass(frozen=True)
 class TrackerConfig:
-    """Tunable parameters of :class:`KeypointTracker`."""
-
     detector: str = "sift"
     max_features: int = 1200
     scale_pyramid: tuple[float, ...] = (1.0, 0.7, 0.5, 0.35, 0.25, 0.18)
@@ -47,8 +29,6 @@ class TrackerConfig:
 
 @dataclass
 class TrackResult:
-    """Result of processing one frame."""
-
     found: bool = False
     homography: np.ndarray | None = None
     quad: np.ndarray | None = None
@@ -60,9 +40,12 @@ class TrackResult:
 
 
 class KeypointTracker:
-    """Track a flat textured object given its large image on frame 0."""
-
-    def __init__(self, template_bgr: np.ndarray, config: TrackerConfig | None = None) -> None:
+    def __init__(
+        self,
+        template_bgr: np.ndarray,
+        config: TrackerConfig | None = None,
+        init_quad: np.ndarray | None = None,
+    ) -> None:
         if template_bgr is None or template_bgr.size == 0:
             raise ValueError("empty template frame")
         self.config = config or TrackerConfig()
@@ -86,12 +69,21 @@ class KeypointTracker:
         self._last_area: float | None = None
         self._last_frame: int = -10_000
 
-        xs = np.float32([[0, 0], [self.width, 0], [self.width, self.height], [0, self.height]])
+        if init_quad is None:
+            xs = np.float32(
+                [[0, 0], [self.width, 0], [self.width, self.height], [0, self.height]]
+            )
+        else:
+            xs = np.asarray(init_quad, dtype=np.float32).reshape(-1, 2)
+            if xs.shape != (4, 2):
+                raise ValueError("init_quad must contain exactly four points")
+            if not cv2.isContourConvex(xs.reshape(-1, 1, 2)):
+                raise ValueError("init_quad must be a convex quadrilateral")
+            if abs(float(cv2.contourArea(xs))) < 1.0:
+                raise ValueError("init_quad area is too small")
         self._corners = xs.reshape(-1, 1, 2)
 
-    # ------------------------------------------------------------------ public
     def process(self, frame_bgr: np.ndarray) -> TrackResult:
-        """Match *frame_bgr* against the template/keyframe database."""
         frame_index = self._frame_index
         self._frame_index += 1
 
@@ -154,13 +146,7 @@ class KeypointTracker:
     def keyframe_count(self) -> int:
         return len(self._keyframes)
 
-    # ----------------------------------------------------------------- private
     def _describe_pyramid(self, gray: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-        """Detect features on several rescaled copies of the template.
-
-        Coordinates are mapped back to the original template, so a single
-        matching pass covers a wide range of object scales.
-        """
         descriptors: list[np.ndarray] = []
         points: list[np.ndarray] = []
         for scale in self.config.scale_pyramid:
@@ -201,8 +187,6 @@ class KeypointTracker:
         if sides.min() < 4.0:
             return False
 
-        # Reject degenerate "slivers": a real projected rectangle fills a
-        # reasonable part of its bounding box and is not needle-shaped.
         x_span = float(np.ptp(quad[:, 0]))
         y_span = float(np.ptp(quad[:, 1]))
         if x_span > 2.5 * self.width or y_span > 2.5 * self.height:
@@ -215,8 +199,6 @@ class KeypointTracker:
         if compactness < 0.15:
             return False
 
-        # A weak detection must not make the box jump in scale.  This filters
-        # random RANSAC solutions on motion-blurred or occluded frames.
         if self._last_area is not None and gap <= 2:
             ratio = max(area / self._last_area, self._last_area / area)
             if ratio > cfg.temporal_area_ratio:
@@ -318,7 +300,6 @@ def draw_tracking(
     *,
     draw_keypoints: bool = True,
 ) -> np.ndarray:
-    """Draw the projected box, matched keypoints and the label on *frame*."""
     if not result.found or result.quad is None:
         return frame
 

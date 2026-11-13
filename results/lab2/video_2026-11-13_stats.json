@@ -1,0 +1,60 @@
+{
+  "input": "data/own/video_2026-11-13_15-26-40.mp4",
+  "output": "results/lab2/video_2026-11-13_tracked.mp4",
+  "label": "Своё видео",
+  "detector": "sift",
+  "frames": 433,
+  "frames_with_box": 415,
+  "frames_with_box_ratio": 0.9584,
+  "keyframes": 10,
+  "mean_inliers": 1005.41,
+  "min_inliers": 33,
+  "max_inliers": 2296,
+  "mean_box_area": 257417.6,
+  "elapsed_sec": 65.21,
+  "processing_fps": 6.64,
+  "config": {
+    "detector": "sift",
+    "max_features": 1200,
+    "scale_pyramid": [
+      1.0,
+      0.7,
+      0.5,
+      0.35,
+      0.25,
+      0.18
+    ],
+    "ratio": 0.75,
+    "ransac_threshold": 3.0,
+    "ransac_iterations": 5000,
+    "ransac_confidence": 0.999,
+    "min_inliers": 10,
+    "strong_inliers": 30,
+    "max_keyframes": 10,
+    "keyframe_descriptors": 400,
+    "keyframe_area_ratio": 0.4,
+    "keyframe_scale_step": 0.75,
+    "keyframe_interval": 60,
+    "min_box_area": 150.0,
+    "max_box_area_ratio": 1.2,
+    "temporal_area_ratio": 3.0
+  },
+  "init_quad": [
+    [
+      152.0,
+      259.0
+    ],
+    [
+      549.0,
+      263.0
+    ],
+    [
+      575.0,
+      813.0
+    ],
+    [
+      97.0,
+      834.0
+    ]
+  ]
+}

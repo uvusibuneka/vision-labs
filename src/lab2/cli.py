@@ -20,6 +20,19 @@ import numpy as np
 from lab2.tracker import KeypointTracker, TrackerConfig, draw_tracking
 
 
+def _parse_quad(value: str) -> np.ndarray:
+    parts = [p for p in value.replace(";", ",").split(",") if p.strip()]
+    if len(parts) != 8:
+        raise argparse.ArgumentTypeError(
+            "init-quad expects 8 numbers: x1,y1,x2,y2,x3,y3,x4,y4"
+        )
+    try:
+        coords = [float(p) for p in parts]
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("init-quad coordinates must be numbers") from exc
+    return np.asarray(coords, dtype=np.float32).reshape(4, 2)
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="track",
@@ -33,6 +46,15 @@ def build_parser() -> argparse.ArgumentParser:
         help="выходной видеофайл (по умолчанию <имя>_tracked.mp4)",
     )
     p.add_argument("--label", default="Object", help="подпись рядом с рамкой")
+    p.add_argument(
+        "--init-quad",
+        type=_parse_quad,
+        default=None,
+        help=(
+            "начальная рамка объекта в первом кадре: "
+            "x1,y1,x2,y2,x3,y3,x4,y4 (по умолчанию — весь кадр)"
+        ),
+    )
     p.add_argument("--detector", choices=["sift", "orb"], default="sift", help="детектор точек")
     p.add_argument(
         "--max-features",
@@ -105,7 +127,7 @@ def main(argv: list[str] | None = None) -> int:
         ratio=args.ratio,
     )
     try:
-        tracker = KeypointTracker(template, config)
+        tracker = KeypointTracker(template, config, init_quad=args.init_quad)
     except ValueError as exc:
         print(f"ошибка инициализации трекера: {exc}", file=sys.stderr)
         capture.release()
@@ -164,6 +186,7 @@ def main(argv: list[str] | None = None) -> int:
         "elapsed_sec": round(elapsed, 2),
         "processing_fps": round(written / elapsed, 2) if elapsed > 0 else 0.0,
         "config": asdict(config),
+        "init_quad": args.init_quad.tolist() if args.init_quad is not None else None,
     }
     if args.stats:
         Path(args.stats).write_text(
