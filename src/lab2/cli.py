@@ -1,8 +1,8 @@
-"""Command line interface: track an object in a video file.
+"""Командная строка ЛР2: трекинг объекта в видеофайле.
 
-The first frame of the video must show the object large (it is the
-template).  On every frame where the object is recognised a green box and
-a text label are drawn, the result is written to a new video file.
+Первый кадр видео должен содержать объект крупным планом (это шаблон).
+На каждом распознанном кадре рисуются зелёная рамка и подпись, результат
+записывается в новый видеофайл.
 """
 
 from __future__ import annotations
@@ -26,6 +26,11 @@ def build_parser() -> argparse.ArgumentParser:
         description="Трекинг плоского объекта по ключевым точкам (ЛР2).",
     )
     p.add_argument("input", help="входное видео; первый кадр — крупное изображение объекта")
+    p.add_argument(
+        "--template",
+        default=None,
+        help="фото объекта вместо первого кадра (кадрируется по контуру)",
+    )
     p.add_argument(
         "-o",
         "--output",
@@ -58,19 +63,14 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def _open_writer(path: Path, fps: float, size: tuple[int, int]) -> tuple[cv2.VideoWriter, Path]:
-    """Try a couple of fourcc codes so the writer works on any build."""
+    """Открывает видеозапись, перебирая несколько кодеков."""
     for tag, ext in (("mp4v", ".mp4"), ("avc1", ".mp4"), ("XVID", ".avi")):
         target = path if path.suffix.lower() == ext else path.with_suffix(ext)
-        fourcc = cv2.VideoWriter_fourcc(*tag)
-        writer = cv2.VideoWriter(str(target), fourcc, fps, size)
+        writer = cv2.VideoWriter(str(target), cv2.VideoWriter_fourcc(*tag), fps, size)
         if writer.isOpened():
             return writer, target
         writer.release()
-    raise RuntimeError(f"could not open a video writer for {path}")
-
-
-def _default_output(src: Path) -> Path:
-    return src.with_name(f"{src.stem}_tracked.mp4")
+    raise RuntimeError(f"не удалось открыть видеозапись для {path}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -86,17 +86,34 @@ def main(argv: list[str] | None = None) -> int:
         print(f"не удалось открыть видео: {src}", file=sys.stderr)
         return 1
 
-    ok, template = capture.read()
-    if not ok or template is None:
-        print(f"не удалось прочитать первый кадр: {src}", file=sys.stderr)
-        capture.release()
-        return 1
-
-    height, width = template.shape[:2]
     fps = capture.get(cv2.CAP_PROP_FPS)
     if not fps or fps <= 1:
         fps = 30.0
-    total = int(capture.get(cv2.CAP_PROP_FRAME_COUNT))
+
+    # все кадры читаются сразу: в OpenCV 5.0 первый read() после
+    # VideoCapture.propOpen() иногда «съедает» следующий кадр
+    frames: list[np.ndarray] = []
+    while True:
+        ok, frame = capture.read()
+        if not ok:
+            break
+        frames.append(frame)
+    capture.release()
+    if not frames:
+        print(f"не удалось прочитать кадры видео: {src}", file=sys.stderr)
+        return 1
+
+    if args.template:
+        template = cv2.imread(args.template)
+        if template is None:
+            print(f"не удалось прочитать шаблон: {args.template}", file=sys.stderr)
+            return 1
+    else:
+        template = frames[0]
+
+    # размер выходного видео — размер кадров видео, не шаблона
+    height, width = frames[0].shape[:2]
+    total = len(frames)
 
     config = TrackerConfig(
         detector=args.detector,
@@ -108,42 +125,29 @@ def main(argv: list[str] | None = None) -> int:
         tracker = KeypointTracker(template, config)
     except ValueError as exc:
         print(f"ошибка инициализации трекера: {exc}", file=sys.stderr)
-        capture.release()
         return 1
 
-    out_path = Path(args.output) if args.output else _default_output(src)
+    out_path = Path(args.output) if args.output else src.with_name(f"{src.stem}_tracked.mp4")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     writer, out_path = _open_writer(out_path, fps, (width, height))
 
     written = 0
     found_frames = 0
     inliers: list[int] = []
-    areas: list[float] = []
     started = time.perf_counter()
 
-    frame = template
-    while True:
+    for frame in frames:
         result = tracker.process(frame)
         if result.found:
             found_frames += 1
             inliers.append(result.inliers)
-            areas.append(result.area)
-        draw_tracking(
-            frame,
-            result,
-            args.label,
-            draw_keypoints=not args.no_keypoints,
-        )
+        draw_tracking(frame, result, args.label, draw_keypoints=not args.no_keypoints)
         writer.write(frame)
         written += 1
         if not args.quiet and written % 50 == 0:
             print(f"\rкадр {written}/{total or '?'}", end="", file=sys.stderr, flush=True)
-        ok, frame = capture.read()
-        if not ok:
-            break
 
     writer.release()
-    capture.release()
     elapsed = time.perf_counter() - started
     if not args.quiet:
         print(file=sys.stderr)
@@ -156,11 +160,9 @@ def main(argv: list[str] | None = None) -> int:
         "frames": written,
         "frames_with_box": found_frames,
         "frames_with_box_ratio": round(found_frames / written, 4) if written else 0.0,
-        "keyframes": tracker.keyframe_count,
         "mean_inliers": round(float(np.mean(inliers)), 2) if inliers else 0.0,
         "min_inliers": int(min(inliers)) if inliers else 0,
         "max_inliers": int(max(inliers)) if inliers else 0,
-        "mean_box_area": round(float(np.mean(areas)), 1) if areas else 0.0,
         "elapsed_sec": round(elapsed, 2),
         "processing_fps": round(written / elapsed, 2) if elapsed > 0 else 0.0,
         "config": asdict(config),

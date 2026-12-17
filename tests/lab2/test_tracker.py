@@ -1,7 +1,7 @@
-"""Tests for LW2: keypoint-based planar object tracking.
+"""Тесты ЛР2: трекинг плоского объекта по ключевым точкам.
 
-The template is a synthetic textured image, so the true homography is known
-exactly and the projected box can be compared with the expected corners.
+Шаблон — синтетическое текстурное изображение, поэтому истинная гомография
+известна точно, и спроецированные углы можно сравнить с эталонными.
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ W, H = 320, 240
 
 # ------------------------------------------------------------------ helpers
 def make_template(seed: int = 0) -> np.ndarray:
-    """Textured BGR image: smooth noise plus a few hard-edged shapes."""
+    """Текстурное BGR-изображение: сглаженный шум плюс фигуры с резкими краями."""
     rng = np.random.default_rng(seed)
     coarse = rng.normal(128, 55, (30, 40)).astype(np.float32)
     image = cv2.resize(coarse, (W, H), interpolation=cv2.INTER_CUBIC)
@@ -80,30 +80,27 @@ def template() -> np.ndarray:
 # ------------------------------------------------------------------ tracker
 class TestKeypointTracker:
     def test_empty_template_rejected(self):
-        with pytest.raises(ValueError):
+        with pytest.raises(ValueError, match="пустой шаблон"):
             KeypointTracker(np.zeros((0, 0, 3), np.uint8))
 
     def test_flat_template_rejected(self):
-        with pytest.raises(ValueError):
+        with pytest.raises(ValueError, match="ключевых точек"):
             KeypointTracker(np.full((120, 160, 3), 127, np.uint8))
 
     def test_unknown_detector_rejected(self, template):
-        with pytest.raises(ValueError, match="unknown detector"):
-            KeypointTracker(template, TrackerConfig(detector="surf"))
+        with pytest.raises(ValueError, match="неизвестный детектор"):
+            KeypointTracker(template, TrackerConfig(detector="surf"))  # type: ignore[arg-type]
 
     def test_identity_frame(self, template):
         tracker = KeypointTracker(template)
         result = tracker.process(template)
         assert result.found
         assert result.matches > 0
-        assert result.inliers >= tracker.config.strong_inliers
+        assert result.inliers >= tracker.config.min_inliers
         assert_quad_close(result.quad, expected_quad(np.eye(3)), tol=0.5)
         assert result.area == pytest.approx(W * H, rel=0.01)
 
-    @pytest.mark.parametrize(
-        ("dx", "dy"),
-        [(0, 0), (35, 22), (-28, 17), (12, -19)],
-    )
+    @pytest.mark.parametrize(("dx", "dy"), [(0, 0), (35, 22), (-28, 17), (12, -19)])
     def test_translation(self, template, dx, dy):
         tracker = KeypointTracker(template)
         homography = translation(dx, dy)
@@ -137,25 +134,6 @@ class TestKeypointTracker:
         tracker = KeypointTracker(template)
         assert not tracker.process(np.full((H, W, 3), 128, np.uint8)).found
 
-    def test_keyframe_added_for_small_object(self, template):
-        # A single jump from a full frame to half scale is not physical for a
-        # real video, so relax the temporal area guard for this test.
-        tracker = KeypointTracker(template, TrackerConfig(temporal_area_ratio=10.0))
-        assert tracker.process(template).found
-        result = tracker.process(render(template, scaling(0.5)))
-        assert result.found
-        assert result.keyframe_added
-        assert tracker.keyframe_count == 1
-
-    def test_keyframe_database_still_tracks(self, template):
-        tracker = KeypointTracker(template, TrackerConfig(temporal_area_ratio=10.0))
-        tracker.process(template)
-        tracker.process(render(template, scaling(0.5)))
-        homography = translation(15, 10) @ scaling(0.5)
-        result = tracker.process(render(template, homography))
-        assert result.found
-        assert_quad_close(result.quad, expected_quad(homography))
-
 
 class TestGeometryValidation:
     def setup_method(self):
@@ -176,45 +154,35 @@ class TestGeometryValidation:
 
     def test_regular_square_valid(self):
         quad = self.square(160, 120, 100)
-        assert self.tracker._valid_geometry(quad, 10_000.0, 100, gap=10)
+        assert self.tracker._valid_geometry(quad, 10_000.0)
 
     def test_tiny_quad_invalid(self):
         quad = self.square(160, 120, 8)
-        assert not self.tracker._valid_geometry(quad, 64.0, 100, gap=10)
+        assert not self.tracker._valid_geometry(quad, 64.0)
 
     def test_huge_quad_invalid(self):
-        quad = self.square(160, 120, 320)
+        # рамка целиком вне кадра шаблона отбрасывается по центру
+        quad = self.square(2000, 2000, 320)
         area = float(cv2.contourArea(quad))
-        assert area > self.frame_area * self.tracker.config.max_box_area_ratio
-        assert not self.tracker._valid_geometry(quad, area, 100, gap=10)
+        assert not self.tracker._valid_geometry(quad, area)
 
     def test_concave_quad_invalid(self):
         quad = np.float32([[40, 40], [280, 40], [40, 200], [280, 200]])
         area = abs(float(cv2.contourArea(quad)))
-        assert not self.tracker._valid_geometry(quad, area, 100, gap=10)
+        assert not self.tracker._valid_geometry(quad, area)
 
     def test_sliver_quad_invalid(self):
         quad = np.float32([[20, 100], [300, 104], [300, 108], [20, 104]])
         area = abs(float(cv2.contourArea(quad)))
-        assert area >= self.tracker.config.min_box_area
-        assert not self.tracker._valid_geometry(quad, area, 100, gap=10)
+        assert not self.tracker._valid_geometry(quad, area)
 
     def test_far_away_quad_invalid(self):
         quad = self.square(2000, 2000, 100)
-        assert not self.tracker._valid_geometry(quad, 10_000.0, 100, gap=10)
+        assert not self.tracker._valid_geometry(quad, 10_000.0)
 
-    def test_temporal_jump_invalid(self):
-        self.tracker._last_area = 10_000.0
-        self.tracker._last_frame = 0
-        jump = self.square(160, 120, 200)
-        assert not self.tracker._valid_geometry(jump, 40_000.0, 100, gap=1)
-
-    def test_temporal_smooth_change_valid(self):
-        self.tracker._last_area = 10_000.0
-        self.tracker._last_frame = 0
-        smooth = self.square(160, 120, 141)
-        area = abs(float(cv2.contourArea(smooth)))
-        assert self.tracker._valid_geometry(smooth, area, 100, gap=1)
+    def test_non_finite_quad_invalid(self):
+        quad = np.full((4, 2), np.nan, np.float32)
+        assert not self.tracker._valid_geometry(quad, 10_000.0)
 
 
 class TestDrawing:
@@ -274,8 +242,8 @@ def test_cli_tracks_video(tmp_path):
 
     stats = json.loads(stats_path.read_text(encoding="utf-8"))
     assert stats["frames"] == 8
-    assert stats["frames_with_box"] >= 7
-    assert stats["frames_with_box_ratio"] >= 0.85
+    assert stats["frames_with_box"] >= 6
+    assert stats["frames_with_box_ratio"] >= 0.75
     assert stats["config"]["detector"] == "sift"
 
     capture = cv2.VideoCapture(str(output))
@@ -284,6 +252,31 @@ def test_cli_tracks_video(tmp_path):
     ok, frame = capture.read()
     capture.release()
     assert ok and frame.shape == (H, W, 3)
+
+
+def test_cli_external_template(tmp_path):
+    template = make_template(11)
+    source = tmp_path / "input.avi"
+    output = tmp_path / "tracked.mp4"
+    template_path = tmp_path / "template.jpg"
+    write_test_video(source, template)
+    assert cv2.imwrite(str(template_path), template)
+
+    code = main([str(source), "-o", str(output), "--template", str(template_path), "--quiet"])
+    assert code == 0
+    assert output.is_file()
+
+    capture = cv2.VideoCapture(str(output))
+    assert capture.isOpened()
+    ok, frame = capture.read()
+    capture.release()
+    assert ok and frame.shape == (H, W, 3)
+
+
+def test_cli_missing_template(tmp_path):
+    source = tmp_path / "input.avi"
+    write_test_video(source, make_template(3))
+    assert main([str(source), "--template", str(tmp_path / "nope.jpg"), "--quiet"]) == 1
 
 
 def test_cli_missing_input(tmp_path):

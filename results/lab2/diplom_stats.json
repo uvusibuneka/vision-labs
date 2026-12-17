@@ -1,0 +1,35 @@
+{
+  "input": "data/own/51567.mp4",
+  "output": "results/lab2/diplom_tracked.mp4",
+  "label": "Диплом",
+  "detector": "sift",
+  "frames": 405,
+  "frames_with_box": 385,
+  "frames_with_box_ratio": 0.9506,
+  "mean_inliers": 282.47,
+  "min_inliers": 30,
+  "max_inliers": 483,
+  "elapsed_sec": 106.01,
+  "processing_fps": 3.82,
+  "config": {
+    "detector": "sift",
+    "max_features": 1200,
+    "scale_pyramid": [
+      1.0,
+      0.7,
+      0.5,
+      0.35,
+      0.25,
+      0.18
+    ],
+    "ratio": 0.75,
+    "ransac_threshold": 3.0,
+    "min_inliers": 10,
+    "strong_inliers": 30,
+    "max_keyframes": 10,
+    "keyframe_descriptors": 400,
+    "keyframe_area_ratio": 0.4,
+    "keyframe_scale_step": 0.75,
+    "keyframe_interval": 60
+  }
+}
