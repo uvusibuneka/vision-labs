@@ -14,3 +14,7 @@ result.json
 data/
 test/*
 !test/README.md
+third_party/
+weights/
+results/lab3_2/images/
+results/lab3_2/masks/

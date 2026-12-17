@@ -1,0 +1,346 @@
+/opt/conda/envs/base-torch/lib/python3.12/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+no module 'xformers'. Processing without...
+no module 'xformers'. Processing without...
+/home/jovyan/data-storage/lab3-2/venv/lib/python3.12/site-packages/clip/clip.py:6: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import packaging
+Building a Downsample layer with 2 dims.
+  --> settings are: 
+ in-chn: 320, out-chn: 320, kernel-size: 3, stride: 2, padding: 1
+constructing SpatialTransformer of depth 2 w/ 640 channels and 10 heads
+WARNING: SpatialTransformer: Found context dims [2048] of depth 1, which does not match the specified 'depth' of 2. Setting context_dim to [2048, 2048] now.
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+constructing SpatialTransformer of depth 2 w/ 640 channels and 10 heads
+WARNING: SpatialTransformer: Found context dims [2048] of depth 1, which does not match the specified 'depth' of 2. Setting context_dim to [2048, 2048] now.
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Building a Downsample layer with 2 dims.
+  --> settings are: 
+ in-chn: 640, out-chn: 640, kernel-size: 3, stride: 2, padding: 1
+constructing SpatialTransformer of depth 10 w/ 1280 channels and 20 heads
+WARNING: SpatialTransformer: Found context dims [2048] of depth 1, which does not match the specified 'depth' of 10. Setting context_dim to [2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048] now.
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+constructing SpatialTransformer of depth 10 w/ 1280 channels and 20 heads
+WARNING: SpatialTransformer: Found context dims [2048] of depth 1, which does not match the specified 'depth' of 10. Setting context_dim to [2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048] now.
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+constructing SpatialTransformer of depth 10 w/ 1280 channels and 20 heads
+WARNING: SpatialTransformer: Found context dims [2048] of depth 1, which does not match the specified 'depth' of 10. Setting context_dim to [2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048] now.
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+constructing SpatialTransformer of depth 10 w/ 1280 channels and 20 heads
+WARNING: SpatialTransformer: Found context dims [2048] of depth 1, which does not match the specified 'depth' of 10. Setting context_dim to [2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048] now.
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+constructing SpatialTransformer of depth 10 w/ 1280 channels and 20 heads
+WARNING: SpatialTransformer: Found context dims [2048] of depth 1, which does not match the specified 'depth' of 10. Setting context_dim to [2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048] now.
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+constructing SpatialTransformer of depth 10 w/ 1280 channels and 20 heads
+WARNING: SpatialTransformer: Found context dims [2048] of depth 1, which does not match the specified 'depth' of 10. Setting context_dim to [2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048] now.
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+constructing SpatialTransformer of depth 2 w/ 640 channels and 10 heads
+WARNING: SpatialTransformer: Found context dims [2048] of depth 1, which does not match the specified 'depth' of 2. Setting context_dim to [2048, 2048] now.
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+constructing SpatialTransformer of depth 2 w/ 640 channels and 10 heads
+WARNING: SpatialTransformer: Found context dims [2048] of depth 1, which does not match the specified 'depth' of 2. Setting context_dim to [2048, 2048] now.
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+constructing SpatialTransformer of depth 2 w/ 640 channels and 10 heads
+WARNING: SpatialTransformer: Found context dims [2048] of depth 1, which does not match the specified 'depth' of 2. Setting context_dim to [2048, 2048] now.
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Initialized embedder #0: FrozenCLIPEmbedder with 123060480 params. Trainable: False
+Initialized embedder #1: FrozenOpenCLIPEmbedder2 with 694659841 params. Trainable: False
+Initialized embedder #2: ConcatTimestepEmbedderND with 0 params. Trainable: False
+Initialized embedder #3: ConcatTimestepEmbedderND with 0 params. Trainable: False
+Initialized embedder #4: ConcatTimestepEmbedderND with 0 params. Trainable: False
+making attention of type 'vanilla' with 512 in_channels
+Working with z of shape (1, 4, 32, 32) = 4096 dimensions.
+making attention of type 'vanilla' with 512 in_channels
+Building a Downsample layer with 2 dims.
+  --> settings are: 
+ in-chn: 320, out-chn: 320, kernel-size: 3, stride: 2, padding: 1
+constructing SpatialTransformer of depth 2 w/ 640 channels and 10 heads
+WARNING: SpatialTransformer: Found context dims [2048] of depth 1, which does not match the specified 'depth' of 2. Setting context_dim to [2048, 2048] now.
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+constructing SpatialTransformer of depth 2 w/ 640 channels and 10 heads
+WARNING: SpatialTransformer: Found context dims [2048] of depth 1, which does not match the specified 'depth' of 2. Setting context_dim to [2048, 2048] now.
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Building a Downsample layer with 2 dims.
+  --> settings are: 
+ in-chn: 640, out-chn: 640, kernel-size: 3, stride: 2, padding: 1
+constructing SpatialTransformer of depth 10 w/ 1280 channels and 20 heads
+WARNING: SpatialTransformer: Found context dims [2048] of depth 1, which does not match the specified 'depth' of 10. Setting context_dim to [2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048] now.
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+constructing SpatialTransformer of depth 10 w/ 1280 channels and 20 heads
+WARNING: SpatialTransformer: Found context dims [2048] of depth 1, which does not match the specified 'depth' of 10. Setting context_dim to [2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048] now.
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+constructing SpatialTransformer of depth 10 w/ 1280 channels and 20 heads
+WARNING: SpatialTransformer: Found context dims [2048] of depth 1, which does not match the specified 'depth' of 10. Setting context_dim to [2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048] now.
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Attention mode 'softmax-xformers' is not available. Falling back to native attention. This is not a problem in Pytorch >= 2.0. FYI, you are running with PyTorch version 2.11.0
+BasicTransformerBlock is using checkpointing
+Loaded model config from [/home/jovyan/data-storage/lab3-2/weights/supir_v0_resolved.yaml]
+Loaded state_dict from [/home/jovyan/data-storage/lab3-2/weights/sd_xl_base_1.0_0.9vae.safetensors]
+Loaded state_dict from [/home/jovyan/data-storage/lab3-2/weights/SUPIR-v0Q.ckpt]
+Loading pretrained model LPIPS from /home/jovyan/.cache/torch/hub/pyiqa/LPIPS_v0.1_alex-df73285e.pth
+/home/jovyan/data-storage/lab3-2/SUPIR/SUPIR/models/SUPIR_model.py:165: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(dtype=self.ae_dtype):
+/home/jovyan/data-storage/lab3-2/SUPIR/sgm/util.py:54: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(
+/opt/conda/envs/base-torch/lib/python3.12/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+[0801] bicubic    full     psnr=23.53 lpips=0.253
+[0801] bicubic    zero     psnr=25.54 lpips=0.397
+[0801] bicubic    combined psnr=24.98 lpips=0.339
+[0801] unknown    full     psnr=22.69 lpips=0.363
+[0801] unknown    zero     psnr=23.01 lpips=0.722
+[0801] unknown    combined psnr=23.34 lpips=0.608
+[0801] realesrgan full     psnr=22.46 lpips=0.472
+[0801] realesrgan zero     psnr=22.82 lpips=0.745
+[0801] realesrgan combined psnr=22.98 lpips=0.636
+[0802] bicubic    full     psnr=28.03 lpips=0.101
+[0802] bicubic    zero     psnr=30.13 lpips=0.236
+[0802] bicubic    combined psnr=29.34 lpips=0.207
+[0802] unknown    full     psnr=26.29 lpips=0.138
+[0802] unknown    zero     psnr=25.17 lpips=0.477
+[0802] unknown    combined psnr=25.69 lpips=0.416
+[0802] realesrgan full     psnr=26.84 lpips=0.128
+[0802] realesrgan zero     psnr=25.56 lpips=0.467
+[0802] realesrgan combined psnr=26.08 lpips=0.404
+[0803] bicubic    full     psnr=27.05 lpips=0.156
+[0803] bicubic    zero     psnr=27.98 lpips=0.246
+[0803] bicubic    combined psnr=27.28 lpips=0.205
+[0803] unknown    full     psnr=25.07 lpips=0.215
+[0803] unknown    zero     psnr=23.77 lpips=0.536
+[0803] unknown    combined psnr=24.35 lpips=0.409
+[0803] realesrgan full     psnr=22.44 lpips=0.225
+[0803] realesrgan zero     psnr=23.75 lpips=0.503
+[0803] realesrgan combined psnr=24.22 lpips=0.390
+[0804] bicubic    full     psnr=21.03 lpips=0.196
+[0804] bicubic    zero     psnr=23.89 lpips=0.465
+[0804] bicubic    combined psnr=23.07 lpips=0.350
+[0804] unknown    full     psnr=20.95 lpips=0.285
+[0804] unknown    zero     psnr=21.28 lpips=0.772
+[0804] unknown    combined psnr=21.54 lpips=0.638
+[0804] realesrgan full     psnr=20.61 lpips=0.315
+[0804] realesrgan zero     psnr=20.58 lpips=0.805
+[0804] realesrgan combined psnr=20.92 lpips=0.688
+[0805] bicubic    full     psnr=21.64 lpips=0.277
+[0805] bicubic    zero     psnr=24.04 lpips=0.577
+[0805] bicubic    combined psnr=23.49 lpips=0.466
+[0805] unknown    full     psnr=21.79 lpips=0.293
+[0805] unknown    zero     psnr=23.69 lpips=0.697
+[0805] unknown    combined psnr=23.65 lpips=0.629
+[0805] realesrgan full     psnr=21.57 lpips=0.355
+[0805] realesrgan zero     psnr=22.73 lpips=0.787
+[0805] realesrgan combined psnr=22.79 lpips=0.727
+[0806] bicubic    full     psnr=21.96 lpips=0.167
+[0806] bicubic    zero     psnr=24.31 lpips=0.368
+[0806] bicubic    combined psnr=23.13 lpips=0.281
+[0806] unknown    full     psnr=21.96 lpips=0.216
+[0806] unknown    zero     psnr=23.13 lpips=0.631
+[0806] unknown    combined psnr=22.82 lpips=0.438
+[0806] realesrgan full     psnr=21.68 lpips=0.227
+[0806] realesrgan zero     psnr=22.83 lpips=0.641
+[0806] realesrgan combined psnr=22.44 lpips=0.440
+
+degradation  mask          PSNR    PSNR_in  PSNR_out  LPIPS   CLIP-IQA
+bicubic      bicubic_baseline   25.82     0.00      0.00   0.389    0.645
+bicubic      full            23.87     0.00      0.00   0.192    0.751
+bicubic      zero            25.98     0.00      0.00   0.381    0.614
+bicubic      combined        25.21    23.99     27.02   0.308    0.595
+unknown      bicubic_baseline   23.41     0.00      0.00   0.638    0.403
+unknown      full            23.12     0.00      0.00   0.252    0.730
+unknown      zero            23.34     0.00      0.00   0.639    0.410
+unknown      combined        23.57    23.16     24.11   0.523    0.432
+realesrgan   bicubic_baseline   23.10     0.00      0.00   0.656    0.344
+realesrgan   full            22.60     0.00      0.00   0.287    0.725
+realesrgan   zero            23.04     0.00      0.00   0.658    0.345
+realesrgan   combined        23.24    22.84     23.76   0.547    0.397
+
+saved: ../final-run/metrics.json (502.6s)

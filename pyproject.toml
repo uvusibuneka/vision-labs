@@ -18,11 +18,24 @@ dependencies = [
 [project.scripts]
 erode = "lab1.cli:main"
 track = "lab2.cli:main"
+lab3-2 = "lab3_2.run:main"
 
 [dependency-groups]
 dev = [
     "pytest>=8.0",
     "ruff>=0.8",
+]
+lab3-2 = [
+    "accelerate>=0.30",
+    "diffusers>=0.31",
+    "einops-exts>=0.0.4",
+    "kornia>=0.7",
+    "lpips>=0.1.4",
+    "omegaconf>=2.3",
+    "open-clip-torch>=2.24",
+    "pytorch-lightning>=2.1",
+    "pyiqa>=0.1.10",
+    "transformers>=4.40",
 ]
 
 [tool.pytest.ini_options]
@@ -38,7 +51,7 @@ target-version = "py312"
 select = ["E", "F", "I", "UP", "B", "N"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/lab1", "src/lab2"]
+packages = ["src/lab1", "src/lab2", "src/lab3", "src/lab3_2"]
 
 [[tool.uv.index]]
 name = "pytorch-cpu"
