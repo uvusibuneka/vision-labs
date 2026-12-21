@@ -227,14 +227,18 @@ def _summarize(cases: list[dict], degradations: list[str], masks: list[str]) -> 
 
 
 def _label(image: np.ndarray, text: str) -> np.ndarray:
-    """Подпись поверх изображения для сравнительных листов (чёрный контур + белый текст)."""
+    """Подпись поверх изображения: тёмная полоса сверху и крупный белый текст."""
     canvas = image.copy()
     height, width = canvas.shape[:2]
-    scale = max(0.4, width / 1600)
-    position = (8, 24)
     font = cv2.FONT_HERSHEY_SIMPLEX
-    cv2.putText(canvas, text, position, font, scale, (0, 0, 0), 3, cv2.LINE_AA)
-    cv2.putText(canvas, text, position, font, scale, (255, 255, 255), 1, cv2.LINE_AA)
+    # подбираем кегль так, чтобы подпись влезала в ширину плитки
+    scale, thickness = 1.0, 2
+    while cv2.getTextSize(text, font, scale, thickness)[0][0] > width - 16 and scale > 0.3:
+        scale -= 0.05
+    (text_w, text_h), _ = cv2.getTextSize(text, font, scale, thickness)
+    strip = min(height, text_h + 16)
+    canvas[:strip] = (30, 30, 30)
+    cv2.putText(canvas, text, (8, strip - 8), font, scale, (255, 255, 255), thickness, cv2.LINE_AA)
     return canvas
 
 
