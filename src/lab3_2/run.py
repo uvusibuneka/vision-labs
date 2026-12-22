@@ -84,8 +84,6 @@ def main(argv: list[str] | None = None) -> int:
 
         for degradation in args.degradations:
             low = degrade(high, degradation, args.scale, args.seed + image_index)
-            # Бейзлайн тем же PIL bicubic, что и SUPIR, — поэтому нулевая маска
-            # попиксельно совпадает с этим бейзлайном.
             base = np.asarray(
                 Image.fromarray(low).resize(
                     (high.shape[1], high.shape[0]), Image.Resampling.BICUBIC
@@ -231,7 +229,6 @@ def _label(image: np.ndarray, text: str) -> np.ndarray:
     canvas = image.copy()
     height, width = canvas.shape[:2]
     font = cv2.FONT_HERSHEY_SIMPLEX
-    # подбираем кегль так, чтобы подпись влезала в ширину плитки
     scale, thickness = 1.0, 2
     while cv2.getTextSize(text, font, scale, thickness)[0][0] > width - 16 and scale > 0.3:
         scale -= 0.05

@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 import torch
 import torch.nn as nn
-import torch.nn.functional as F  # noqa: N812 — общепринятая конвенция PyTorch
+import torch.nn.functional as F  # noqa: N812
 from PIL import Image
 from torchvision import transforms
 
@@ -24,22 +24,18 @@ class SmallCNN(nn.Module):
     def __init__(self, num_classes: int = 6):
         super().__init__()
         self.features = nn.Sequential(
-            # блок 1: 1 -> 16, 64x64 -> 32x32
             nn.Conv2d(1, 16, kernel_size=3, padding=1),
             nn.BatchNorm2d(16),
             nn.ReLU(),
             nn.MaxPool2d(2),
-            # блок 2: 16 -> 32, 32x32 -> 16x16
             nn.Conv2d(16, 32, kernel_size=3, padding=1),
             nn.BatchNorm2d(32),
             nn.ReLU(),
             nn.MaxPool2d(2),
-            # блок 3: 32 -> 64, 16x16 -> 8x8
             nn.Conv2d(32, 64, kernel_size=3, padding=1),
             nn.BatchNorm2d(64),
             nn.ReLU(),
             nn.MaxPool2d(2),
-            # блок 4: 64 -> 128, 8x8 -> 4x4
             nn.Conv2d(64, 128, kernel_size=3, padding=1),
             nn.BatchNorm2d(128),
             nn.ReLU(),
@@ -57,7 +53,6 @@ class SmallCNN(nn.Module):
         return self.classifier(self.features(x))
 
 
-# Трансформы инференса: только Resize + Normalize (аугментации запрещены).
 inference_transform = transforms.Compose(
     [
         transforms.Resize((IMG_SIZE, IMG_SIZE)),

@@ -28,7 +28,6 @@ def assert_binary(img: np.ndarray, shape: tuple[int, ...] | None = None) -> None
     assert unique <= {0, 255}, f"binary image must contain only 0/255, got {unique}"
 
 
-# ---------------------------------------------------------------- binarize
 class TestBinarize:
     def test_threshold_gt_semantics(self):
         """OpenCV THRESH_BINARY semantics: dst=255 iff src > thresh."""
@@ -55,10 +54,8 @@ class TestBinarize:
         assert_binary(out, shape=(9, 11))
 
 
-# ------------------------------------------------------- erosion: fixtures
 def img_all_white_5x5():
     img = np.full((5, 5), 255, dtype=np.uint8)
-    # Zero padding kills the outer frame; inner 3x3 survives.
     expected = np.array(
         [
             [0, 0, 0, 0, 0],
@@ -85,7 +82,6 @@ def img_single_center_pixel_5x5():
 
 def img_3x3_all_white():
     img = np.full((3, 3), 255, dtype=np.uint8)
-    # Only the center's neighbourhood lies fully inside.
     expected = np.array(
         [[0, 0, 0], [0, 255, 0], [0, 0, 0]],
         dtype=np.uint8,
@@ -136,7 +132,6 @@ MANUAL_CASES = {
 }
 
 
-# ------------------------------------------------------------- manual impl
 class TestErodeManual:
     @pytest.mark.parametrize("name", list(MANUAL_CASES))
     def test_hardcoded_cases(self, name):
@@ -161,7 +156,6 @@ class TestErodeManual:
         assert_binary(out, shape=(10, 12))
 
 
-# ------------------------------------------------------------ library impl
 class TestErodeLibrary:
     @pytest.mark.parametrize("name", list(MANUAL_CASES))
     def test_hardcoded_cases(self, name):
@@ -182,7 +176,6 @@ class TestErodeLibrary:
         assert_binary(out, shape=(8, 9))
 
 
-# ------------------------------------------------------------- equivalence
 class TestEquivalence:
     @pytest.mark.parametrize("name", list(MANUAL_CASES))
     def test_library_equals_manual_on_patterns(self, name):
@@ -204,7 +197,6 @@ class TestEquivalence:
         np.testing.assert_array_equal(erode_library(binary), erode_manual(binary))
 
 
-# ------------------------------------------------------------------ PNG/JPG
 class TestImageIO:
     def test_png_roundtrip_exact(self, tmp_path):
         """Synthetic binary -> PNG -> imread must be bit-exact."""
@@ -219,7 +211,6 @@ class TestImageIO:
     def test_jpeg_loadable_and_binarizable(self, tmp_path):
         """JPEG is lossy: check shape/dtype survive, binarize output is binary."""
         img, _ = img_center_5x5_in_7x7()
-        # Upscale so JPEG artifacts don't dominate the check.
         big = cv2.resize(img, (70, 70), interpolation=cv2.INTER_NEAREST)
         p = tmp_path / "binary.jpg"
         assert cv2.imwrite(str(p), big, [int(cv2.IMWRITE_JPEG_QUALITY), 100])

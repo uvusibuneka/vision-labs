@@ -19,7 +19,6 @@ from lab2.tracker import KeypointTracker, TrackerConfig, draw_tracking
 W, H = 320, 240
 
 
-# ------------------------------------------------------------------ helpers
 def make_template(seed: int = 0) -> np.ndarray:
     """Текстурное BGR-изображение: сглаженный шум плюс фигуры с резкими краями."""
     rng = np.random.default_rng(seed)
@@ -77,7 +76,6 @@ def template() -> np.ndarray:
     return make_template()
 
 
-# ------------------------------------------------------------------ tracker
 class TestKeypointTracker:
     def test_empty_template_rejected(self):
         with pytest.raises(ValueError, match="пустой шаблон"):
@@ -89,7 +87,7 @@ class TestKeypointTracker:
 
     def test_unknown_detector_rejected(self, template):
         with pytest.raises(ValueError, match="неизвестный детектор"):
-            KeypointTracker(template, TrackerConfig(detector="surf"))  # type: ignore[arg-type]
+            KeypointTracker(template, TrackerConfig(detector="surf"))
 
     def test_identity_frame(self, template):
         tracker = KeypointTracker(template)
@@ -161,7 +159,6 @@ class TestGeometryValidation:
         assert not self.tracker._valid_geometry(quad, 64.0)
 
     def test_huge_quad_invalid(self):
-        # рамка целиком вне кадра шаблона отбрасывается по центру
         quad = self.square(2000, 2000, 320)
         area = float(cv2.contourArea(quad))
         assert not self.tracker._valid_geometry(quad, area)
@@ -203,7 +200,6 @@ class TestDrawing:
         assert np.array_equal(canvas, template)
 
 
-# ---------------------------------------------------------------------- CLI
 def write_test_video(path: Path, template: np.ndarray, frames: int = 8) -> None:
     writer = cv2.VideoWriter(
         str(path),

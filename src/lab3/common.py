@@ -14,10 +14,9 @@ from PIL import Image
 from torch.utils.data import Dataset
 
 SEED = 42
-CLASSES = list(range(6))  # 0..5 — число поднятых пальцев
+CLASSES = list(range(6))
 CLASS_NAMES = [str(c) for c in CLASSES]
 
-# Нормализация: посчитано по выборке 1000 train-изображений, resize 64x64 (см. README).
 IMG_MEAN = 0.2507
 IMG_STD = 0.1554
 
@@ -33,7 +32,7 @@ class Config:
     lr: float = 1e-3
     weight_decay: float = 1e-4
     max_epochs: int = 25
-    early_stop_patience: int = 5  # по val_loss
+    early_stop_patience: int = 5
     val_fraction: float = 0.10
     seed: int = SEED
 
@@ -50,7 +49,6 @@ def set_seed(seed: int = SEED) -> None:
 def dataset_root() -> Path:
     """Корень датасета koryakinp/fingers (автозагрузка через kagglehub)."""
     path = Path(kagglehub.dataset_download("koryakinp/fingers"))
-    # В пакете версии 2 корневые train/ и test/ дублируются внутри fingers/.
     train_dir = path / "train"
     if train_dir.is_dir():
         return path

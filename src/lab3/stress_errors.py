@@ -35,7 +35,6 @@ ROOT = Path(__file__).resolve().parents[2]
 FIG_DIR = ROOT / "figures"
 RES_DIR = ROOT / "results" / "lab3"
 
-# Тяжелее, чем в train: поворот 30-45° + аддитивный шум sigma=0.08
 stress_tf = transforms.Compose(
     [
         transforms.Resize((IMG_SIZE, IMG_SIZE)),
@@ -60,7 +59,7 @@ def main() -> None:
     data = build_manifest(root, cfg)
     val = data["val"]
     rng = np.random.default_rng(7)
-    order = rng.permutation(len(val))  # фиксированный порядок обхода val
+    order = rng.permutation(len(val))
 
     all_errors: list[dict] = []
     shown: list[tuple[np.ndarray, dict]] = []

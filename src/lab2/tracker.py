@@ -34,7 +34,6 @@ class TrackerConfig:
     ratio: float = 0.75
     ransac_threshold: float = 3.0
     min_inliers: int = 10
-    # keyframes: база дескрипторов для масштабов меньше шаблонных
     strong_inliers: int = 30
     max_keyframes: int = 10
     keyframe_descriptors: int = 400
@@ -92,7 +91,6 @@ class KeypointTracker:
         corners = np.float32([[0, 0], [self.width, 0], [self.width, self.height], [0, self.height]])
         self._corners = corners.reshape(-1, 1, 2)
 
-    # ------------------------------------------------------------------ public
     def process(self, frame_bgr: np.ndarray) -> TrackResult:
         """Обрабатывает один кадр видео."""
         frame_index = self._frame_index
@@ -146,7 +144,6 @@ class KeypointTracker:
     def keyframe_count(self) -> int:
         return len(self._keyframes)
 
-    # ----------------------------------------------------------------- private
     def _describe_pyramid(self, gray: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         """Дескрипторы шаблона на нескольких масштабах, координаты — в шаблонных."""
         descriptors: list[np.ndarray] = []
@@ -174,13 +171,10 @@ class KeypointTracker:
             return False
         if not cv2.isContourConvex(quad.astype(np.float32)):
             return False
-        # «иголка» не может быть проекцией плоского объекта: у любой
-        # проекции прямоугольника компактность 4πA/P² ≥ π/4 ≈ 0.785
         sides = np.linalg.norm(np.roll(quad, -1, axis=0) - quad, axis=1)
         perimeter = float(sides.sum())
         if perimeter <= 0 or 4.0 * np.pi * area / (perimeter * perimeter) < 0.15:
             return False
-        # центр должен оставаться вблизи кадра шаблона
         center = quad.mean(axis=0)
         margin = 0.5 * max(self.width, self.height)
         return bool(

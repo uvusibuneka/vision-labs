@@ -90,8 +90,6 @@ def main(argv: list[str] | None = None) -> int:
     if not fps or fps <= 1:
         fps = 30.0
 
-    # все кадры читаются сразу: в OpenCV 5.0 первый read() после
-    # VideoCapture.propOpen() иногда «съедает» следующий кадр
     frames: list[np.ndarray] = []
     while True:
         ok, frame = capture.read()
@@ -111,7 +109,6 @@ def main(argv: list[str] | None = None) -> int:
     else:
         template = frames[0]
 
-    # размер выходного видео — размер кадров видео, не шаблона
     height, width = frames[0].shape[:2]
     total = len(frames)
 

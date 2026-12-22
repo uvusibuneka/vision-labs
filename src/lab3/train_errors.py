@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FIG_DIR = ROOT / "figures"
 RES_DIR = ROOT / "results" / "lab3"
 
-set_seed(42)  # воспроизводимые аугментации, как в train-эпохе
+set_seed(42)
 
 
 def main() -> None:
@@ -45,7 +45,7 @@ def main() -> None:
     ds = FingerImages(data["train"], root, transform=TRAIN_TF)
     loader = DataLoader(ds, batch_size=64, shuffle=False, num_workers=2)
 
-    wrong: list[tuple[int, int, int, np.ndarray]] = []  # (idx, true, pred, probs)
+    wrong: list[tuple[int, int, int, np.ndarray]] = []
     ptr = 0
     with torch.no_grad():
         for imgs, labels in loader:

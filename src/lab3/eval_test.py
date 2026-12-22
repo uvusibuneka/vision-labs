@@ -54,7 +54,6 @@ def load_labels(test_dir: Path, labels_csv: Path | None) -> tuple[list[Path], li
                     print(f"[warn] нет файла из манифеста: {p.name}")
         return paths, labels
 
-    # fallback: class_N_<имя>.<ext> в корне каталога и/или N/<имя> в подпапках
     for p in sorted(test_dir.iterdir()):
         stem = p.stem
         if p.suffix.lower() in IMG_EXT and stem.startswith("class_"):
@@ -107,7 +106,7 @@ def worst_class_report(cm: np.ndarray) -> str:
 
 
 def plot_test_cm(cm: np.ndarray, path: Path) -> None:
-    from lab3.train import plot_confusion  # переиспользуем функцию из train
+    from lab3.train import plot_confusion
 
     plot_confusion(cm, path, "Confusion matrix (СВОЙ test-сет)")
 
@@ -149,7 +148,6 @@ def main() -> None:
     labels_csv = Path(args.labels)
     paths, labels = load_labels(test_dir, labels_csv if labels_csv.is_file() else None)
     if not paths and labels_csv.is_file():
-        # манифест есть, но ни одного файла не найдено (шаблон не заполнен) — fallback на префиксы
         print(
             f"[warn] манифест {labels_csv.name} не содержит ни одного найденного файла —\n"
             "       использую классы из имён файлов (префикс class_N_...) или подпапки"

@@ -48,8 +48,8 @@ BEST_PT = ROOT / "best.pt"
 TRAIN_TF = transforms.Compose(
     [
         transforms.Resize((Config.img_size, Config.img_size)),
-        transforms.RandomRotation(15),  # случайный поворот <= 15°
-        transforms.ColorJitter(brightness=0.2, contrast=0.2),  # лёгкий цветовой джиттер
+        transforms.RandomRotation(15),
+        transforms.ColorJitter(brightness=0.2, contrast=0.2),
         transforms.RandomHorizontalFlip(),
         transforms.ToTensor(),
         transforms.Normalize([0.2507], [0.1554]),
@@ -75,7 +75,7 @@ def build_manifest(root: Path, cfg: Config) -> dict[str, list]:
     for cls in CLASSES:
         idx = np.array([i for i, y in enumerate(labels) if y == cls])
         order = rng.permutation(len(idx))
-        n_val = int(np.floor(cfg.val_fraction * len(idx)))  # floor: портит минимум
+        n_val = int(np.floor(cfg.val_fraction * len(idx)))
         val_idx_idx = idx[order[:n_val]]
         train_idx_idx = idx[order[n_val:]]
         val_idx += val_idx_idx.tolist()
@@ -232,7 +232,7 @@ def main() -> None:
 
     train_ds = FingerImages(data["train"], root, transform=TRAIN_TF)
     val_ds = FingerImages(data["val"], root, transform=EVAL_TF)
-    g = torch.Generator().manual_seed(cfg.seed)  # детерминированный шафл
+    g = torch.Generator().manual_seed(cfg.seed)
     train_loader = DataLoader(
         train_ds,
         batch_size=cfg.batch_size,
@@ -295,14 +295,12 @@ def main() -> None:
         else:
             bad_epochs += 1
             if bad_epochs >= cfg.early_stop_patience:
-                # спасаем кривые и историю перед выходом
                 history[-1]["early_stop"] = True
                 print(f"[early stop] val_loss не улучшался {cfg.early_stop_patience} эпох подряд")
                 break
 
     print(f"[done] обучение заняло {(time.time() - t0) / 60:.1f} мин")
 
-    # --- чекпоинт лучшей эпохи по val_accuracy ---
     model.load_state_dict(best_state)
     model.eval()
     meta = {
@@ -319,7 +317,7 @@ def main() -> None:
         },
         "img_size": (cfg.img_size, cfg.img_size),
         "normalize": [0.2507, 0.1554],
-        "state_sha256_file": None,  # заполнится ниже
+        "state_sha256_file": None,
         "date": time.strftime("%Y-%m-%d"),
         "env": {"torch": torch.__version__, "device": device.type},
     }
@@ -332,7 +330,6 @@ def main() -> None:
         f"val_f1={best['val_f1']:.4f} -> {BEST_PT.name}"
     )
 
-    # --- артефакты: история, фигуры, метрики ---
     FIG_DIR.mkdir(exist_ok=True)
     RES_DIR.mkdir(parents=True, exist_ok=True)
     save_training_curves(history, FIG_DIR / "training_curves.png", best_epoch=best["epoch"])
